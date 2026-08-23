@@ -1,31 +1,49 @@
-import { useForm } from 'react-hook-form';
+import { useState } from "react";
+import { useForm } from "react-hook-form";
+import { SendHorizontal } from "lucide-react";
 
-function App() {
+export default function App() {
+    const [messages, setMessages] = useState([]);
     const { register, handleSubmit, reset } = useForm();
 
     const onSubmit = (data) => {
-        console.log(data);
+        setMessages([...messages, { text: data.message, sender: "user" }]);
         reset();
     };
 
     return (
-        <div className="bg-gray-900 min-h-screen flex flex-col items-center justify-end pb-8">
-            <h1 className="text-white text-3xl font-bold mb-8">ChatGPT Clone</h1>
-            <form onSubmit={handleSubmit(onSubmit)} className="flex gap-2 w-full max-w-2xl px-4">
+        <div className="flex flex-col h-screen w-full bg-gray-900 text-white">
+            <div className="flex-1 overflow-y-auto p-4 space-y-2 flex flex-col">
+                {messages.map((msg, index) => (
+                    <div
+                        key={index}
+                        className={`max-w-xs px-4 py-2 rounded-lg ${
+                            msg.sender === "user"
+                                ? "bg-blue-600 self-end"
+                                : "bg-gray-700 self-start"
+                        }`}
+                    >
+                        {msg.text}
+                    </div>
+                ))}
+            </div>
+            <form
+                onSubmit={handleSubmit(onSubmit)}
+                className="p-4 flex items-center bg-gray-800"
+            >
                 <input
-                    {...register('message', { required: true })}
+                    {...register("message", { required: true })}
+                    type="text"
+                    className="flex-1 p-2 rounded-lg bg-gray-700 border border-gray-600 text-white focus:outline-none"
                     placeholder="Escribe un mensaje..."
-                    className="flex-1 bg-gray-700 text-white rounded-lg px-4 py-2 outline-none"
                 />
                 <button
                     type="submit"
-                    className="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700"
+                    className="ml-2 p-2 bg-blue-600 rounded-lg"
                 >
-                    Enviar
+                    <SendHorizontal size={20} />
                 </button>
             </form>
         </div>
     );
 }
-
-export default App;
