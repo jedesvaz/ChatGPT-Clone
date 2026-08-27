@@ -1,0 +1,10 @@
+{
+  "messages": [
+    {
+      "id": 1,
+      "title": "¿Qué es React?",
+      "content": "Conversación sobre React"
+    }
+  ],
+  "currentChat": []
+}
